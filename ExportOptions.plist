@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>method</key>
+    <string>app-store</string>
+
+    <key>destination</key>
+    <string>export</string>
+
+    <key>signingStyle</key>
+    <string>manual</string>
+
+    <key>stripSwiftSymbols</key>
+    <true/>
+
+    <key>uploadBitcode</key>
+    <false/>
+
+    <key>uploadSymbols</key>
+    <true/>
+
+    <!-- Fill with your Apple Team ID (the 10-char string from
+         https://developer.apple.com/account > Membership). -->
+    <key>teamID</key>
+    <string>39R35SJZQT</string>
+
+    <!-- Map bundle identifier(s) → provisioning profile NAME (not UUID).
+         Must match the profile you downloaded from App Store Connect. -->
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.cowboysac.hvacfieldops</key>
+        <string>HVACFieldOps App Store</string>
+    </dict>
+</dict>
+</plist>

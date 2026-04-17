@@ -1,0 +1,49 @@
+name: HVACFieldOps
+options:
+  bundleIdPrefix: com.cowboysac.hvacfieldops
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1,2"   # iPhone + iPad
+
+targets:
+  HVACFieldOps:
+    type: application
+    platform: iOS
+    sources:
+      - path: HVACFieldOps
+        excludes:
+          - "Resources/Info.plist"
+    info:
+      path: HVACFieldOps/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Cowboys HvacPro
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen:
+          UIColorName: BrandNavy
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: Cowboys HvacPro uses the camera to scan equipment nameplates and capture before/after job photos.
+        NSPhotoLibraryUsageDescription: Cowboys HvacPro needs access so technicians can attach job photos.
+        NSLocationWhenInUseUsageDescription: Location is used to navigate to job sites and log tech GPS on dispatch.
+        NSFaceIDUsageDescription: Face ID is used to quickly authenticate field technicians.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cowboysac.hvacfieldops
+        GENERATE_INFOPLIST_FILE: NO

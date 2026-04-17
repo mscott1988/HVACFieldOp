@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>BrandNavy</string>
+    </dict>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>arm64</string>
+    </array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>CFBundleDisplayName</key>
+    <string>Cowboys HvacPro</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Cowboys HvacPro uses the camera to scan equipment nameplates and capture before/after job photos.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Cowboys HvacPro needs access so technicians can attach job photos.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Location is used to navigate to job sites and log tech GPS on dispatch.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Face ID is used to quickly authenticate field technicians.</string>
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>com.cowboysac.hvacfieldops.job</string>
+            <key>UTTypeDescription</key>
+            <string>Cowboys HvacPro Job</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.json</string>
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.mime-type</key>
+                <array>
+                    <string>application/vnd.hvacfieldops.job+json</string>
+                </array>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>hvacjob</string>
+                </array>
+            </dict>
+        </dict>
+    </array>
+</dict>
+</plist>

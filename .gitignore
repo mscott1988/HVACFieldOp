@@ -1,0 +1,39 @@
+# Xcode
+*.xcodeproj/
+!*.xcodeproj/project.pbxproj
+xcuserdata/
+DerivedData/
+build/
+*.xcworkspace/
+!default.xcworkspace
+
+# macOS
+.DS_Store
+
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+
+# CocoaPods
+Pods/
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Signing artifacts — NEVER commit these
+*.p8
+*.p12
+*.cer
+*.csr
+*.key
+*.mobileprovision
+*.pem
+AuthKey_*.p8
+hvacpro-dist.*
+scripts/hvacpro.*
+scripts/distribution.*
+scripts/*.p12
