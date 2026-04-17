@@ -60,8 +60,14 @@ jobs:
           KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
           KEYCHAIN_PASSWORD="cowboys-hvacpro-ci"
 
-          echo -n "$CERT_P12_BASE64" | base64 --decode -o "$CERT_PATH"
-          echo -n "$PROFILE_BASE64"  | base64 --decode -o "$PROFILE_PATH"
+          OUT="$CERT_PATH"    DATA="$CERT_P12_BASE64" python3 -c "import base64, os; open(os.environ['OUT'], 'wb').write(base64.b64decode(os.environ['DATA']))"
+          OUT="$PROFILE_PATH" DATA="$PROFILE_BASE64"  python3 -c "import base64, os; open(os.environ['OUT'], 'wb').write(base64.b64decode(os.environ['DATA']))"
+
+          echo "=== Cert file ==="
+          ls -la "$CERT_PATH"
+          file "$CERT_PATH"
+          echo "=== Profile file ==="
+          ls -la "$PROFILE_PATH"
 
           security create-keychain  -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
@@ -116,7 +122,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ~/.appstoreconnect/private_keys
-          echo -n "$API_KEY_P8_BASE64" | base64 --decode > ~/.appstoreconnect/private_keys/AuthKey_${API_KEY_ID}.p8
+          OUT=~/.appstoreconnect/private_keys/AuthKey_${API_KEY_ID}.p8 DATA="$API_KEY_P8_BASE64" \
+            python3 -c "import base64, os; open(os.environ['OUT'], 'wb').write(base64.b64decode(os.environ['DATA']))"
 
           IPA=$(ls "$RUNNER_TEMP/export"/*.ipa | head -n1)
           echo "Uploading: $IPA"
